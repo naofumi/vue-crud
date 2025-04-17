@@ -1,0 +1,52 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Sazae Fuguta",
+      "jp_name": "フグ田サザエ",
+      "email": "sazae@example.com"
+    },
+    {
+      "id": "2",
+      "name": "Masuo Fuguta",
+      "jp_name": "フグ田マスオ",
+      "email": "masuo@example.com"
+    },
+    {
+      "id": "3",
+      "name": "Tarao Fuguta",
+      "jp_name": "フグ田タラオ",
+      "email": "tarao@example.com"
+    },
+    {
+      "id": "4",
+      "name": "Namihei Isono",
+      "jp_name": "磯野波平",
+      "email": "namihei@example.com"
+    },
+    {
+      "id": "5",
+      "name": "Fune Isono",
+      "jp_name": "磯野フネ",
+      "email": "fune@example.com"
+    },
+    {
+      "id": "6",
+      "name": "Katsuo Isono",
+      "jp_name": "磯野カツオ",
+      "email": "katsuo@example.com"
+    },
+    {
+      "id": "7",
+      "name": "Wakame Isono",
+      "jp_name": "磯野ワカメ",
+      "email": "wakame@example.com"
+    },
+    {
+      "id": "8",
+      "name": "Tama",
+      "jp_name": "タマ",
+      "email": "tama@example.com"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+.table__header {
+  border-bottom: 2px solid #888;
+}
+
+.table th, td {
+  padding: 4px;
+}
+
+.table__th--header {
+  text-align: left;
+  font-weight: 700;
+}
+
+.table__th--body {
+  text-align: right;
+  font-weight: 700;
+  padding-right: 12px;
+}

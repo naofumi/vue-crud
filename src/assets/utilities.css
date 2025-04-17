@@ -1,0 +1,55 @@
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: calc(2.25 / 1.875);
+}
+
+.text-primary {
+  color: green;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.w-24 {
+  width: 96px;
+}
+
+.w-md {
+  width: 448px;
+}
+
+.w-xl {
+  width: 576px;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.size-4 {
+  width: 16px;
+  height: 16px;
+}
+
+.size-6 {
+  width: 24px;
+  height: 24px;
+}
+
+
+.mt-4 {
+  margin-top: 16px;
+}
+.mt-8 {
+  margin-top: 32px;
+}
+
+.mt-12 {
+  margin-top: 48px;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}

@@ -1,0 +1,19 @@
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background-color: lightgreen;
+  height: 30px;
+}
+
+.top-nav__logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: green;
+}
+
+.top-nav__link {
+  color: #444;
+  text-decoration: none;
+}

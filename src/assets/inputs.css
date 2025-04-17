@@ -1,0 +1,8 @@
+.input--inline {
+  border-radius: 4px;
+  background-color: #EEE;
+  &:focus-visible {
+    outline: 2px solid green;
+    outline-offset: 0px;
+  }
+}

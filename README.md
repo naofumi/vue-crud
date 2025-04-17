@@ -1,18 +1,40 @@
-# vue-tutorial
+# vue-CRUD
 
-This template should help get you started developing with Vue 3 in Vite.
+Example app to explore Vue best-practices
 
-## Recommended IDE Setup
+## Routing concerns
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+### Suspense pattern
 
-## Type Support for `.vue` Imports in TS
+Although not yet stable, Vue Router supports the suspense pattern, even as an SPA. Suspense handles loading states for us, so by using this feature, our components are greatly simplified.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+In fact, we don't even need to store the server data in reactives – we can just use regular constants. When you load inside the component, you initialize state and then update it with the server response. This is unnecessary with Suspense since the server response is already there on first render.
 
-## Customize configuration
+This approach means that we do not store server state at all on the client. This makes the UI easier to reason about.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+Note that Next.js can only use Suspense in RSCs. It cannot use it for SPAs. React Router SPA mode uses the loading pattern which also similarly eliminates the need to store loading state in components.
+
+### Key in RouterView
+
+Vue Router generally tries to reuse the same component when transitioning to a route that uses the same one. There are lifecycle methods that you can use to refresh the contents but the important thing is that the developer is responsible for either keeping or destroying previous state.
+
+To reduce complexity, we have chosen to not use this behaviour. Instead we always bust old components and create new ones.
+
+Whenever we want to do a refresh (redirecting to the same URL), we further add a nonce to the URL so ensure that `$route.fullPath` will be changed.
+
+The general thinking here is that, like React Router / Remix, we prefer patterns that are similar to how browsers work. Browsers when used as MPA will always recreate new pages from scratch. No state is carried through from previous pages unless stored in special places like cookies, localStorage, etc. This stateless approach makes UIs easier to reason about.
+
+```
+<RouterView :key="$route.fullPath" />
+```
+
+## Forms
+
+Considering the advances in native client-side validation, we think that it is unnecessary to sync reactives with form inputs. We just use FormData, validate it using native features, and send it to the server.
+
+This means that we will not store form state in reactives. We will not use `v-model`.
+
+In general, the less state we need for our UIs, the simpler they become.
 
 ## Project Setup
 

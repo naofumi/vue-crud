@@ -1,0 +1,26 @@
+.btn {
+  border: 1px solid transparent;
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background-color: green;
+  color: white;
+  border-color: green;
+  &:hover {
+    background-color: darkgreen;
+  }
+}
+
+.btn--primary--outline {
+  border: 1px solid green;
+  background-color: white;
+  color: green;
+
+  &:hover {
+    background-color: #ccc;
+  }
+}
