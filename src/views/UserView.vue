@@ -8,6 +8,8 @@ import Spinner from '@/components/Spinner.vue';
 type User = {
   id: number;
   name: string;
+  email: string;
+  jp_name: string;
 };
 
 const route = useRoute();
@@ -15,12 +17,12 @@ const user = await _fetchUser();
 const isEditMode = ref(false);
 const focusInput = ref("ffoo");
 
-function enterEditMode(name) {
+function enterEditMode(name: string) {
   focusInput.value = name
   isEditMode.value = true;
 }
 
-async function _fetchUser() {
+async function _fetchUser(): Promise<User> {
   const userId = Array.isArray(route.params.id) ? route.params.id[0] : route.params.id;
 
   try {
@@ -28,9 +30,10 @@ async function _fetchUser() {
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
-    return await response.json();
+    return (await response.json()) as User;
   } catch (error) {
     console.error('Error fetching user:', error);
+    throw error;
   }
 };
 </script>

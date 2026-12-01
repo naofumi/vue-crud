@@ -2,7 +2,13 @@
 import { onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { getNonce } from '@/utilities/nonce';
-const props = defineProps(['user', 'focusInput']);
+type User = {
+  id: number;
+  name: string;
+  email: string;
+  jp_name: string;
+};
+const props = defineProps<{ user: User; focusInput?: string }>();
 const emit = defineEmits(['close']);
 const router = useRouter();
 
@@ -12,14 +18,14 @@ onMounted(() =>{
     return;
   }
 
-  const input = document.querySelector(`input[name="${props.focusInput}"]`);
+  const input = document.querySelector<HTMLInputElement>(`input[name="${props.focusInput}"]`);
   if (input) {
     input.focus();
   }
 })
 
-function handleSubmit(event) {
-  const formData = new FormData(event.target);
+function handleSubmit(event: SubmitEvent) {
+  const formData = new FormData(event.currentTarget as HTMLFormElement);
   const user = {
     id: formData.get('id'),
     name: formData.get('name'),
