@@ -24,7 +24,7 @@ onMounted(() =>{
   }
 })
 
-function handleSubmit(event: SubmitEvent) {
+function handleSubmit(event: Event) {
   const formData = new FormData(event.currentTarget as HTMLFormElement);
   const user = {
     id: formData.get('id'),
