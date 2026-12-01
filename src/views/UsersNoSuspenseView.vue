@@ -5,6 +5,8 @@ import { sleep } from '@/utilities/sleep';
 type User = {
   id: number;
   name: string;
+  email: string;
+  jp_name: string;
 };
 
 const users = ref<User[]>([]);
@@ -20,9 +22,10 @@ async function _fetchUsers() {
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
-    return await response.json();
+    return (await response.json()) as User[];
   } catch (error) {
     console.error('Error fetching users:', error);
+    return [];
   }
 };
 </script>
