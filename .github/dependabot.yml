@@ -7,6 +7,11 @@ updates:
       day: monday
       time: "09:00"
       timezone: Asia/Tokyo
+    ignore:
+      # @vue/tsconfig 0.7 (and current vue-tsc) need TypeScript 5.
+      # Ignore majors (6+) so Dependabot keeps this repo on 5.x.
+      - dependency-name: "typescript"
+        versions: [">=6"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
